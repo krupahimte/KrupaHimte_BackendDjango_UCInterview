@@ -1,0 +1,25 @@
+<h1>Search Cocktails</h1>
+<form method="get">
+    <input type="text" name="query" placeholder="Enter cocktail name or Enter Ingredients seaparated by commas">
+    <button type="submit">Search</button>
+</form>
+
+{% if cocktails %}
+    <h2>Results:</h2>
+    <ul>
+        {% for c in cocktails %}
+            <li>
+                <a href="{% url 'cd' c.idDrink %}">{{ c.strDrink }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No cocktails found.</p>
+{% endif %}
+
+<h2>Top Searched Cocktails:</h2>
+<ul>
+    {% for search in top_searches %}
+        <li>{{ search.query }}-({{ search.count }} times)</li>
+    {% endfor %}
+</ul>
